@@ -2,41 +2,65 @@ import { siteConfig } from '../config/siteConfig';
 
 interface BrandLogoProps {
   className?: string;
+  surface?: 'auto' | 'light' | 'dark';
+  size?: 'header' | 'footer' | 'feature';
 }
 
-export function BrandLogo({ className = '' }: BrandLogoProps) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 32 32"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect
-          width="32"
-          height="32"
-          rx="8"
-          className="fill-[#031634] dark:fill-white transition-colors duration-200"
+const sizeClasses: Record<NonNullable<BrandLogoProps['size']>, string> = {
+  header: 'h-12 sm:h-14',
+  footer: 'h-16 sm:h-[76px]',
+  feature: 'h-20 sm:h-24',
+};
+
+export function BrandLogo({
+  className = '',
+  surface = 'auto',
+  size = 'header',
+}: BrandLogoProps) {
+  const frameClass = `relative inline-block aspect-[1368/900] overflow-hidden shrink-0 select-none ${sizeClasses[size]} ${className}`;
+  const imgClass =
+    'pointer-events-none absolute left-1/2 top-1/2 h-[227.6%] w-[149.7%] max-w-none -translate-x-1/2 -translate-y-1/2';
+
+  if (surface === 'light') {
+    return (
+      <span className={frameClass}>
+        <img
+          src={siteConfig.brand.logoLightPath}
+          alt={siteConfig.brand.companyName}
+          className={imgClass}
+          decoding="async"
         />
-        <path
-          d="M16 6.5L25 24.5H20.75L16 14.75L11.25 24.5H7L16 6.5Z"
-          className="fill-white dark:fill-black transition-colors duration-200"
-        />
-        <path
-          d="M16 17.5L19.5 24.5H12.5L16 17.5Z"
-          className="fill-[#00CBA0] transition-colors duration-200"
-        />
-      </svg>
-      <span className="font-display text-lg tracking-tight text-[#031634] dark:text-white transition-colors duration-200">
-        <span className="font-bold">{siteConfig.brand.wordmarkPrimary}</span>{' '}
-        <span className="font-medium text-[#031634]/70 dark:text-zinc-400">
-          {siteConfig.brand.wordmarkSecondary}
-        </span>
       </span>
+    );
+  }
+
+  if (surface === 'dark') {
+    return (
+      <span className={frameClass}>
+        <img
+          src={siteConfig.brand.logoDarkPath}
+          alt={siteConfig.brand.companyName}
+          className={imgClass}
+          decoding="async"
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span className={frameClass}>
+      <img
+        src={siteConfig.brand.logoLightPath}
+        alt={siteConfig.brand.companyName}
+        className={`${imgClass} block dark:hidden`}
+        decoding="async"
+      />
+      <img
+        src={siteConfig.brand.logoDarkPath}
+        alt={siteConfig.brand.companyName}
+        className={`${imgClass} hidden dark:block`}
+        decoding="async"
+      />
     </span>
   );
 }

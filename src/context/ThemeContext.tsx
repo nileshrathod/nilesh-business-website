@@ -10,7 +10,7 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'aastra-theme';
+const STORAGE_KEY = 'krusone-theme';
 
 function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') {

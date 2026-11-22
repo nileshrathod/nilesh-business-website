@@ -66,11 +66,11 @@ describe('Formspree inquiry submission', () => {
     await submitFormspreeInquiry(
       DEFAULT_FORMSPREE_ENDPOINT,
       {
-        companyBrandName: 'AASTRA Digital',
+        companyBrandName: 'KRUSONE',
         fullName: '  Jordan Taylor  ',
         businessEmail: ' jordan@example.com ',
         companyName: '',
-        serviceOfInterest: 'AI Integration and Intelligent Automation',
+        serviceOfInterest: 'AI Implementation',
         projectDetails: 'Looking to automate document intake workflows.',
         honeypot: '',
         submittedAt: fixedDate,
@@ -81,7 +81,7 @@ describe('Formspree inquiry submission', () => {
     assert.equal(capturedUrl, DEFAULT_FORMSPREE_ENDPOINT);
     assert.equal(capturedInit?.method, 'POST');
     const parsedBody = JSON.parse(String(capturedInit?.body));
-    assert.equal(parsedBody._subject, 'New Website Inquiry - AASTRA Digital');
+    assert.equal(parsedBody._subject, 'New Website Inquiry - KRUSONE');
     assert.equal(parsedBody._replyto, 'jordan@example.com');
     assert.equal(parsedBody.name, 'Jordan Taylor');
     assert.equal(parsedBody.email, 'jordan@example.com');
@@ -108,10 +108,10 @@ describe('Formspree inquiry submission', () => {
         submitFormspreeInquiry(
           DEFAULT_FORMSPREE_ENDPOINT,
           {
-            companyBrandName: 'AASTRA Digital',
+            companyBrandName: 'KRUSONE',
             fullName: 'Jordan Taylor',
             businessEmail: 'bad-email',
-            serviceOfInterest: 'Custom Application Development',
+            serviceOfInterest: 'Enterprise Software Rollout',
             projectDetails: 'Automate internal approvals and reporting.',
           },
           mockFetch
@@ -132,10 +132,10 @@ describe('Formspree inquiry submission', () => {
         submitFormspreeInquiry(
           '',
           {
-            companyBrandName: 'AASTRA Digital',
+            companyBrandName: 'KRUSONE',
             fullName: 'Jordan Taylor',
             businessEmail: 'jordan@example.com',
-            serviceOfInterest: 'Custom Application Development',
+            serviceOfInterest: 'Managed Support',
             projectDetails: 'Automate internal approvals and reporting.',
           },
           mockFetch
@@ -147,12 +147,12 @@ describe('Formspree inquiry submission', () => {
 
   it('formats payload fields cleanly via buildFormspreePayload', () => {
     const payload = buildFormspreePayload({
-      companyBrandName: 'AASTRA Digital',
+      companyBrandName: 'KRUSONE',
       fullName: 'Alex Morgan',
       businessEmail: 'alex@company.com',
       companyName: 'Northwind Logistics',
-      serviceOfInterest: 'Power Platform and Workflow Automation',
-      projectDetails: 'Need approval automation in Microsoft 365.',
+      serviceOfInterest: 'AI Implementation',
+      projectDetails: 'Need approval automation and AI document extraction.',
       honeypot: '',
     });
     assert.equal(payload.company, 'Northwind Logistics');

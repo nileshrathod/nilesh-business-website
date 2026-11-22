@@ -5,6 +5,8 @@ import { getConfiguredFormspreeEndpoint } from './formspree';
 
 export type ServiceIconKey =
   | 'sparkles'
+  | 'layers'
+  | 'shield'
   | 'cloud'
   | 'folder'
   | 'workflow'
@@ -28,6 +30,7 @@ export interface ServiceItem {
   id: string;
   number: string;
   title: string;
+  positioning: string;
   shortDescription: string;
   icon: ServiceIconKey;
   deliverables: string[];
@@ -61,25 +64,27 @@ const baseUrl = import.meta.env.BASE_URL;
 
 export const siteConfig = {
   brand: {
-    companyName: 'AASTRA Digital',
-    shortName: 'AASTRA',
-    wordmarkPrimary: 'AASTRA',
-    wordmarkSecondary: 'Digital',
-    tagline: 'Smarter Systems. Better Business.',
-    supportingMessage: 'Turning technology into business advantage.',
+    companyName: 'KRUSONE',
+    shortName: 'KRUSONE',
+    tagline: 'Where Enterprise Strategy Meets Intelligent Execution.',
+    supportingMessage:
+      'Production-grade AI implementation, enterprise software rollout, and managed support.',
     description:
-      'Proposed technology consulting and digital solutions practice focused on AI integration, workflow automation, Microsoft 365, SharePoint, and custom business applications.',
+      'KRUSONE designs, deploys, and supports production-grade AI systems and enterprise software, turning complex operational workflows into measurable, reliable growth.',
     location: 'Regina, Saskatchewan, Canada',
-    serviceArea: 'Serving organizations locally in Saskatchewan and internationally',
+    serviceArea: 'Serving enterprise and growing organizations locally and internationally',
     prototypeNotice:
-      'Website prototype — brand identity, content, and legal templates are configured for evaluation prior to formal business registration.',
-    faviconPath: `${baseUrl}favicon.svg`,
+      'KRUSONE website content and draft legal templates are presented for informational purposes.',
+    logoLightPath: `${baseUrl}assets/aistudio/Gemini_Generated_Image_suwidlsuwidlsuwi_1e1189de.png`,
+    logoDarkPath: `${baseUrl}assets/aistudio/Gemini_Generated_Image_d40slod40slod40s_aad9c43b.png`,
+    faviconPath: `${baseUrl}favicon.png`,
     accentColors: {
-      lightBg: '#F3F3FF',
-      lightPrimaryInk: '#031634',
-      tealAccent: '#00CBA0',
-      goldAccent: '#FFC830',
-      darkBg: '#000000',
+      navy: '#0F172A',
+      charcoal: '#1F282F',
+      emerald: '#10B981',
+      cyan: '#06B6D4',
+      lightBg: '#F8FAFC',
+      darkBg: '#0B1117',
     },
   },
 
@@ -95,7 +100,7 @@ export const siteConfig = {
     phoneHref: 'tel:+16399979925',
     email: 'njrathod@gmail.com',
     isEmailConfigured: true,
-    emailPlaceholderLabel: 'Email address placeholder (configure in src/config/siteConfig.ts)',
+    emailPlaceholderLabel: 'Configure contact email in src/config/siteConfig.ts',
     location: 'Regina, Saskatchewan, Canada',
     /**
      * Formspree submission endpoint injected via VITE_FORMSPREE_ENDPOINT,
@@ -113,7 +118,7 @@ export const siteConfig = {
       { label: 'Contact', path: '/contact' },
     ],
     primaryCta: {
-      label: "Let's Talk",
+      label: 'Discuss Your Project',
       path: '/contact',
     },
     legalLinks: [
@@ -123,476 +128,455 @@ export const siteConfig = {
   },
 
   seo: {
-    defaultTitle: 'AASTRA Digital — Smarter Systems. Better Business.',
-    titleTemplate: '%s | AASTRA Digital',
+    defaultTitle: 'KRUSONE | Enterprise AI, Software and Business Automation',
+    titleTemplate: '%s | KRUSONE',
     defaultDescription:
-      'Technology consulting and digital solutions in AI integration, workflow automation, Microsoft 365, SharePoint, and custom business applications. Based in Regina, Saskatchewan.',
+      'KRUSONE helps businesses implement practical AI solutions, deploy enterprise software, automate workflows, and improve operational reliability through software development and technology consulting.',
   },
 
   hero: {
-    headline: 'Technology That Moves Your Business Forward.',
+    headline: 'Where Enterprise Strategy Meets Intelligent Execution.',
     supportingCopy:
-      'We help organizations simplify operations, automate workflows, build smarter applications, and unlock the value of AI through practical, secure, and scalable digital solutions.',
-    primaryCtaLabel: "Let's Talk",
-    primaryCtaPath: '/contact',
-    secondaryCtaLabel: 'Explore Our Services',
-    secondaryCtaPath: '/services',
+      'KRUSONE designs, deploys, and supports production-grade AI systems and enterprise software, turning complex operational workflows into measurable, reliable growth.',
+    primaryCtaLabel: 'Explore Our Solutions',
+    primaryCtaPath: '/solutions',
+    secondaryCtaLabel: 'Discuss Your Project',
+    secondaryCtaPath: '/contact',
+  },
+
+  about: {
+    eyebrow: 'About KRUSONE',
+    heading: 'The Convergence Point Between Business Objectives and Modern Software',
+    elevatorPitch:
+      'At KRUSONE, we act as the central convergence point between your business goals and modern software. From architecting practical AI implementations to rolling out mission-critical applications and providing ongoing, responsive support, we ensure your technology stack delivers consistent performance every single day.',
+    supportingParagraph:
+      'Organizations rarely fail from a lack of software tools—they stall when systems, data, and daily processes fail to align. KRUSONE bridges strategy and engineering so AI workflows, enterprise applications, and cloud platforms work cohesively under real operational pressure.',
+    focusAreas: [
+      {
+        title: 'Business-Focused Technology Execution',
+        detail:
+          'Every technical architecture is anchored directly to operational priorities, governance requirements, and clear business outcomes.',
+      },
+      {
+        title: 'Practical AI Adoption',
+        detail:
+          'Scoped AI agents, document intelligence, and decision-support workflows integrated inside real business systems.',
+      },
+      {
+        title: 'Software Integration and Deployment',
+        detail:
+          'Structured application rollouts that connect identity, data pipelines, and line-of-business software cleanly.',
+      },
+      {
+        title: 'Workflow Automation',
+        detail:
+          'Replacing repetitive handoffs, manual re-entry, and fragmented approvals with auditable, automated pipelines.',
+      },
+      {
+        title: 'Operational Reliability',
+        detail:
+          'Disciplined architecture, clean observability, and security-conscious engineering built for dependable daily execution.',
+      },
+      {
+        title: 'Ongoing Technical Support',
+        detail:
+          'Responsive maintenance, root-cause diagnostics, and steady continuous improvement after go-live.',
+      },
+    ],
   },
 
   services: [
     {
-      id: 'ai-integration',
+      id: 'ai-implementation',
       number: '01',
-      title: 'AI Integration and Intelligent Automation',
+      title: 'AI Implementation',
+      positioning: 'Practical artificial intelligence built for real-world business outcomes.',
       shortDescription:
-        'Connect practical AI capabilities directly to everyday business processes, documents, and internal tools.',
+        'Custom AI agents, workflow automation, and data integration built for real-world ROI rather than experimental hype.',
       icon: 'sparkles',
       deliverables: [
-        'AI-powered business workflows',
-        'AI assistants and practical business use cases',
-        'Integration of AI services with existing systems',
-        'Document processing and information extraction',
-        'Process optimization using AI',
-      ],
-      commonChallenges: [
-        'Teams spending hours manually sorting, summarizing, and re-keying documents.',
-        'Disconnected AI experiments that do not integrate with existing permissions or business data.',
-        'Uncertainty around where AI adds measurable operational value versus unnecessary complexity.',
-      ],
-      solutionApproach:
-        'We focus on scoped, verifiable AI integrations anchored to existing systems and human review checkpoints—prioritizing reliability, data boundaries, and clear operational savings.',
-    },
-    {
-      id: 'microsoft-365-cloud',
-      number: '02',
-      title: 'Microsoft 365 and Cloud Solutions',
-      shortDescription:
-        'Configure, secure, and integrate your Microsoft 365 and cloud environment for dependable daily operations.',
-      icon: 'cloud',
-      deliverables: [
-        'Microsoft 365 consulting and implementation',
-        'Microsoft Entra ID and identity integration',
-        'Microsoft 365 administration and configuration',
-        'Secure collaboration and productivity solutions',
-        'Cloud architecture and application integration',
-      ],
-      commonChallenges: [
-        'Underutilized Microsoft 365 licensing alongside fragmented file-sharing habits.',
-        'Inconsistent identity, access control, and external sharing policies.',
-        'Manual provisioning and ad-hoc cloud configurations that slow down onboarding.',
-      ],
-      solutionApproach:
-        'We structure Microsoft 365 and Entra ID around clear governance, identity hygiene, and seamless integration with line-of-business applications.',
-    },
-    {
-      id: 'sharepoint-workplace',
-      number: '03',
-      title: 'SharePoint and Digital Workplace',
-      shortDescription:
-        'Build structured intranets, document libraries, and knowledge portals that teams can actually navigate.',
-      icon: 'folder',
-      deliverables: [
-        'SharePoint intranets and employee portals',
-        'Document management and information architecture',
-        'Permissions and access management',
-        'Digital workplace solutions',
-        'Business information and knowledge portals',
-      ],
-      commonChallenges: [
-        'Important policies and project records buried across nested folders and personal drives.',
-        'Unclear document ownership, version confusion, and overly broad permissions.',
-        'Intranets that launch with static links and quickly fall out of date.',
-      ],
-      solutionApproach:
-        'We design clean information architecture, metadata conventions, and role-aligned permissions so employees can locate authoritative documents in seconds.',
-    },
-    {
-      id: 'power-platform',
-      number: '04',
-      title: 'Power Platform and Workflow Automation',
-      shortDescription:
-        'Replace repetitive spreadsheet handoffs and email approvals with dependable Power Apps and Power Automate flows.',
-      icon: 'workflow',
-      deliverables: [
-        'Microsoft Power Apps',
-        'Power Automate workflows',
-        'Approval and document processes',
+        'Custom AI applications and agents',
         'Business process automation',
-        'Reporting and operational efficiency',
+        'AI-powered workflow optimization',
+        'Enterprise data integration',
+        'Intelligent document processing',
+        'Integration of AI with existing business applications',
       ],
       commonChallenges: [
-        'Approval requests stalling in shared inboxes without visibility or audit trails.',
-        'Shadow spreadsheets maintained manually across departments.',
-        'High error rates from repetitive copy-and-paste data entry between forms and records.',
+        'Teams spending excessive manual effort sorting, extracting, and reconciling data across documents and inboxes.',
+        'Standalone AI proofs-of-concept disconnected from enterprise permissions, governance, and core systems.',
+        'Difficulty distinguishing high-value operational AI use cases from unnecessary technical complexity.',
       ],
       solutionApproach:
-        'We map the underlying business rules first, then build maintainable Power Apps and Power Automate workflows with clear exception handling and ownership.',
+        'KRUSONE designs scoped, production-minded AI implementations connected directly to your operational data and existing permissions—prioritizing verifiable accuracy, human review checkpoints, and practical return on effort.',
     },
     {
-      id: 'custom-apps',
-      number: '05',
-      title: 'Custom Application Development',
+      id: 'enterprise-software-rollout',
+      number: '02',
+      title: 'Enterprise Software Rollout',
+      positioning:
+        'Structured software deployments designed for business continuity and adoption.',
       shortDescription:
-        'Engineer tailored web and internal business applications when off-the-shelf tools no longer fit your workflow.',
-      icon: 'code',
+        'Structured deployments engineered to minimize disruption, accelerate team adoption, and maintain clean governance.',
+      icon: 'layers',
       deliverables: [
-        'Custom web applications',
-        'Internal business applications',
-        'API and third-party system integrations',
-        'Application modernization',
-        'Responsive user interfaces and dashboards',
+        'Enterprise software implementation',
+        'Application deployment and configuration',
+        'Business application integration',
+        'Workflow and process modernization',
+        'User adoption and technical documentation',
+        'Identity, access, and governance integration',
       ],
       commonChallenges: [
-        'Legacy internal tools that are difficult to maintain or incompatible with modern browsers.',
-        'Critical operational systems that cannot exchange data without manual exports.',
-        'Rigid SaaS software forcing teams into awkward workarounds.',
+        'Complex rollouts stalling because legacy workflows, permissions, and data migrations were not aligned upfront.',
+        'Low team adoption caused by unclear documentation, abrupt cutovers, or disconnected user interfaces.',
+        'Fragmented identity and access policies creating governance overhead across cloud and internal systems.',
       ],
       solutionApproach:
-        'We build clean, modular TypeScript and web applications with well-documented APIs, straightforward interfaces, and long-term maintainability.',
+        'We plan phased deployments with clear validation milestones, role-based access integration, and practical team documentation—working deliberately toward smooth cutovers and strong business continuity.',
     },
     {
-      id: 'web-experiences',
-      number: '06',
-      title: 'Website Design and Digital Experiences',
+      id: 'managed-support',
+      number: '03',
+      title: 'Managed Support',
+      positioning: 'Ongoing support focused on operational reliability.',
       shortDescription:
-        'Create fast, accessible, responsive websites and web applications that represent your organization clearly.',
-      icon: 'globe',
+        'Proactive monitoring, rapid root-cause resolution, and dependable ongoing support to help keep business operations running smoothly.',
+      icon: 'shield',
       deliverables: [
-        'Professional business websites',
-        'Responsive web application development',
-        'Landing pages and digital experiences',
-        'Website modernization',
-        'Website deployment and maintenance',
+        'Application maintenance and support',
+        'Technical troubleshooting',
+        'Monitoring and incident response',
+        'Root-cause analysis',
+        'Performance optimization',
+        'Ongoing software maintenance',
       ],
       commonChallenges: [
-        'Outdated websites that render poorly on mobile devices or fail accessibility checks.',
-        'Cluttered page structures that obscure core services and slow down inquiries.',
-        'High maintenance overhead for simple content and branding updates.',
+        'Recurring software issues patched symptomatically without identifying or fixing the underlying cause.',
+        'Performance degradation and configuration drift accumulating silently after initial project handoff.',
+        'Internal teams pulled away from core operations to troubleshoot integrations, workflows, and permissions.',
       ],
       solutionApproach:
-        'We combine clean architectural typography, responsive layouts, structured SEO fundamentals, and portable static or cloud deployment.',
-    },
-    {
-      id: 'data-reporting',
-      number: '07',
-      title: 'Data, Dashboards and Reporting',
-      shortDescription:
-        'Turn scattered operational records into clear dashboards and automated reporting for timely decisions.',
-      icon: 'chart',
-      deliverables: [
-        'Business intelligence dashboards',
-        'KPI and operational reporting',
-        'Data integration',
-        'Reporting automation',
-        'Decision-support solutions',
-      ],
-      commonChallenges: [
-        'Weekly or monthly management reports assembled manually from multiple CSV exports.',
-        'Conflicting metric definitions across finance, operations, and service teams.',
-        'Lack of timely visibility into bottlenecks or service workloads.',
-      ],
-      solutionApproach:
-        'We establish clean data pipelines and focused executive views centered on decisions your team actually makes every week.',
-    },
-    {
-      id: 'digital-transformation',
-      number: '08',
-      title: 'Digital Transformation and Technology Consulting',
-      shortDescription:
-        'Align systems, processes, and technical roadmaps with practical business priorities before writing code.',
-      icon: 'compass',
-      deliverables: [
-        'Business process assessment',
-        'Technology strategy and planning',
-        'Systems integration',
-        'Solution architecture',
-        'Modernization roadmaps',
-      ],
-      commonChallenges: [
-        'Competing software proposals without an objective technical architecture evaluation.',
-        'Unclear sequencing between quick operational wins and longer-term system replacements.',
-        'Change fatigue from rolling out new tools without workflow alignment.',
-      ],
-      solutionApproach:
-        'We start with how work actually moves through your organization, then define phased, budget-aware roadmaps with transparent scope.',
+        'KRUSONE pairs proactive monitoring with methodical root-cause diagnostics and disciplined maintenance cycles—helping keep critical workflows stable, responsive, and aligned with evolving operational needs.',
     },
   ] as ServiceItem[],
-
-  whyPrinciples: [
-    {
-      number: '01',
-      title: 'Business-first problem solving',
-      description:
-        'Every engagement starts with operational bottlenecks, team workflows, and measurable outcomes rather than adopting tools for their own sake.',
-    },
-    {
-      number: '02',
-      title: 'Practical technology choices',
-      description:
-        'We recommend architectures your organization can operate confidently—matching complexity to actual scale and team capacity.',
-    },
-    {
-      number: '03',
-      title: 'Secure and scalable solutions',
-      description:
-        'Identity boundaries, least-privilege permissions, and clean deployment practices are built in from the first architectural sketch.',
-    },
-    {
-      number: '04',
-      title: 'Integration with existing systems',
-      description:
-        'Rather than forcing disruptive rip-and-replace projects, we connect Microsoft 365, APIs, and internal tools into a coherent flow.',
-    },
-    {
-      number: '05',
-      title: 'Maintainable and user-friendly applications',
-      description:
-        'Clear interfaces increase adoption while modular, documented codebases keep future updates straightforward.',
-    },
-    {
-      number: '06',
-      title: 'Clear communication and transparent scope',
-      description:
-        'Plain-language technical explanations, defined deliverables, and steady progress visibility from discovery through handoff.',
-    },
-  ],
 
   approachSteps: [
     {
       step: '01',
       name: 'Discover',
-      summary: 'Understand business needs and challenges.',
+      summary: 'Map operational realities and technical constraints.',
       detail:
-        'Review current workflows, system constraints, compliance needs, and team pain points to identify high-leverage opportunities.',
+        'Evaluate existing workflows, system dependencies, identity boundaries, and business objectives before proposing architecture.',
     },
     {
       step: '02',
       name: 'Design',
-      summary: 'Define the right solution and implementation plan.',
+      summary: 'Architect clear, governance-ready solutions.',
       detail:
-        'Map data flows, permissions, user interfaces, and phased delivery milestones so scope and trade-offs are clear before build.',
+        'Define data flows, integration contracts, security controls, and phased rollout milestones with transparent scope.',
     },
     {
       step: '03',
-      name: 'Build',
-      summary: 'Develop, integrate, test, and refine.',
+      name: 'Implement',
+      summary: 'Engineer production-grade AI and software.',
       detail:
-        'Implement applications, automations, and integrations iteratively with realistic test data and structured review checkpoints.',
+        'Build custom applications, AI workflows, and cloud configurations iteratively with structured testing and validation.',
     },
     {
       step: '04',
-      name: 'Improve',
-      summary: 'Support adoption and identify opportunities for improvement.',
+      name: 'Integrate',
+      summary: 'Connect seamlessly with your existing stack.',
       detail:
-        'Assist with rollout, documentation, and post-launch refinements as operational needs evolve.',
+        'Link APIs, identity providers, cloud platforms, and operational databases so data moves reliably without manual re-entry.',
+    },
+    {
+      step: '05',
+      name: 'Support',
+      summary: 'Maintain stability and resolve issues at the root.',
+      detail:
+        'Monitor live environments, investigate incidents thoroughly, and support teams with clear technical documentation.',
+    },
+    {
+      step: '06',
+      name: 'Improve',
+      summary: 'Refine performance as business needs evolve.',
+      detail:
+        'Optimize throughput, expand successful automations, and adapt software capabilities steadily over time.',
+    },
+  ],
+
+  businessOutcomes: [
+    {
+      number: '01',
+      title: 'Operational Efficiency',
+      description:
+        'Reduce manual preparation, repetitive data handling, and administrative bottlenecks across high-frequency business processes.',
+    },
+    {
+      number: '02',
+      title: 'Streamlined Workflows',
+      description:
+        'Replace disconnected spreadsheets and ad-hoc email approvals with transparent, auditable end-to-end operational flows.',
+    },
+    {
+      number: '03',
+      title: 'Improved Integration',
+      description:
+        'Unify cloud platforms, enterprise applications, AI services, and reporting layers under consistent identity and data boundaries.',
+    },
+    {
+      number: '04',
+      title: 'Reliable Software',
+      description:
+        'Keep mission-critical applications maintainable, well-documented, and supported through structured monitoring and root-cause resolution.',
+    },
+  ],
+
+  whyPrinciples: [
+    {
+      number: '01',
+      title: 'Practical execution over hype',
+      description:
+        'We focus on scoped AI and software implementations that solve real operational friction rather than chasing short-lived experiments.',
+    },
+    {
+      number: '02',
+      title: 'Enterprise-aware architecture',
+      description:
+        'Identity hygiene, role-based access, clean governance, and security-conscious design are treated as core requirements from day one.',
+    },
+    {
+      number: '03',
+      title: 'Aligned with business objectives',
+      description:
+        'Technical decisions are evaluated against operational clarity, team adoption, and long-term maintainability.',
+    },
+    {
+      number: '04',
+      title: 'Integration with existing systems',
+      description:
+        'Rather than forcing unnecessary rip-and-replace overhauls, KRUSONE connects cleanly with your existing cloud, identity, and line-of-business tools.',
+    },
+    {
+      number: '05',
+      title: 'Structured rollout and adoption',
+      description:
+        'Phased deployment planning and straightforward technical documentation help teams transition smoothly into new systems.',
+    },
+    {
+      number: '06',
+      title: 'Dependable post-launch continuity',
+      description:
+        'From monitoring and troubleshooting to ongoing optimization, KRUSONE stays focused on long-term operational reliability.',
     },
   ],
 
   technologyEcosystem: [
-    { id: 'microsoft365', name: 'Microsoft 365', category: 'Workplace & Productivity', icon: 'microsoft365' as TechIconKey },
+    { id: 'ai', name: 'Enterprise AI & Agents', category: 'Applied Intelligence', icon: 'ai' as TechIconKey },
+    { id: 'apis', name: 'APIs & Custom Web Engineering', category: 'Software Development', icon: 'apis' as TechIconKey },
+    { id: 'azure', name: 'Microsoft Azure & Cloud', category: 'Cloud Infrastructure', icon: 'azure' as TechIconKey },
+    { id: 'entraid', name: 'Microsoft Entra ID', category: 'Identity & Governance', icon: 'entraid' as TechIconKey },
+    { id: 'microsoft365', name: 'Microsoft 365', category: 'Enterprise Workplace', icon: 'microsoft365' as TechIconKey },
     { id: 'sharepoint', name: 'SharePoint', category: 'Knowledge & Documents', icon: 'sharepoint' as TechIconKey },
-    { id: 'powerapps', name: 'Power Apps', category: 'Low-Code Applications', icon: 'powerapps' as TechIconKey },
+    { id: 'powerapps', name: 'Power Apps', category: 'Business Applications', icon: 'powerapps' as TechIconKey },
     { id: 'powerautomate', name: 'Power Automate', category: 'Workflow Automation', icon: 'powerautomate' as TechIconKey },
-    { id: 'azure', name: 'Microsoft Azure', category: 'Cloud Infrastructure', icon: 'azure' as TechIconKey },
-    { id: 'entraid', name: 'Microsoft Entra ID', category: 'Identity & Access', icon: 'entraid' as TechIconKey },
-    { id: 'ai', name: 'AI Integrations', category: 'Intelligent Processing', icon: 'ai' as TechIconKey },
-    { id: 'apis', name: 'APIs and Web Technologies', category: 'Custom Engineering', icon: 'apis' as TechIconKey },
-    { id: 'analytics', name: 'Data Analytics & Dashboards', category: 'Reporting & Visibility', icon: 'analytics' as TechIconKey },
+    { id: 'analytics', name: 'Data Integration & Reporting', category: 'Operational Visibility', icon: 'analytics' as TechIconKey },
   ],
 
   solutions: [
     {
-      id: 'intranets-workplaces',
-      category: 'Digital Workplace',
-      title: 'Employee intranets and digital workplaces',
+      id: 'ai-business-processes',
+      category: 'AI Implementation',
+      title: 'Custom AI agents and intelligent document workflows',
       summary:
-        'Unify announcements, policies, department workspaces, and operational resources inside a structured SharePoint and Microsoft 365 hub.',
+        'Embed structured document extraction, request triage, and internal AI assistants directly into operational pipelines with human review controls.',
       challengesSolved: [
-        'Staff unsure where to find current HR policies, SOPs, or templates.',
-        'Fragmented communication across email threads and unindexed shared drives.',
+        'High manual effort classifying, extracting, and routing incoming documents, invoices, or service requests.',
+        'Knowledge trapped across lengthy internal manuals, policies, and historical records.',
       ],
       architectureHighlights: [
-        'Role-based SharePoint hub and department site hierarchy',
-        'Managed metadata and document lifecycle governance',
-        'Single sign-on via Microsoft Entra ID',
+        'Scoped AI agents operating behind secure API and permission boundaries',
+        'Structured JSON data extraction integrated into downstream business applications',
+        'Human-in-the-loop verification checkpoints before critical record updates',
       ],
-      relatedServiceIds: ['sharepoint-workplace', 'microsoft-365-cloud'],
+      relatedServiceIds: ['ai-implementation'],
     },
     {
       id: 'automated-approvals',
-      category: 'Process Automation',
-      title: 'Automated approvals and document workflows',
+      category: 'Workflow Automation',
+      title: 'Automated approvals and cross-system orchestration',
       summary:
-        'Standardize intake forms, multi-step sign-offs, and document generation with reliable status tracking and audit records.',
+        'Standardize intake forms, multi-step sign-offs, and automated notifications with centralized audit visibility across departments.',
       challengesSolved: [
-        'Purchase, onboarding, or document sign-offs delayed in manual email chains.',
-        'Missing audit visibility into who approved what and when.',
+        'Operational approvals stalling in email threads without status tracking or accountability.',
+        'Manual copy-and-paste handoffs creating data discrepancies between systems.',
       ],
       architectureHighlights: [
-        'Structured intake forms connected to Power Automate orchestration',
-        'Automated reminders, escalation paths, and archival rules',
-        'Centralized status tracking for requesters and managers',
+        'Structured intake workflows connected to cloud orchestration pipelines',
+        'Automated routing, escalation paths, and archival governance',
+        'Centralized status visibility for requesters, managers, and auditors',
       ],
-      relatedServiceIds: ['power-platform', 'sharepoint-workplace'],
+      relatedServiceIds: ['ai-implementation', 'enterprise-software-rollout'],
     },
     {
-      id: 'ai-business-processes',
-      category: 'Applied AI',
-      title: 'AI-powered business processes',
+      id: 'enterprise-rollout-governance',
+      category: 'Enterprise Software Rollout',
+      title: 'Structured enterprise application deployment and identity governance',
       summary:
-        'Embed document extraction, triage, and internal knowledge assistance directly into existing operational tools with human oversight.',
+        'Deploy and configure cloud platforms, Microsoft 365 environments, and internal business applications with clean access controls and adoption readiness.',
       challengesSolved: [
-        'High manual effort classifying incoming requests, invoices, or reports.',
-        'Difficulty searching across dense internal manuals and reference records.',
+        'Legacy systems and unmanaged file shares creating security gaps and onboarding friction.',
+        'Disjointed software deployments that leave teams without clear documentation or governance.',
       ],
       architectureHighlights: [
-        'Scoped AI service integrations behind secure API boundaries',
-        'Structured JSON extraction feeding existing workflows or databases',
-        'Human-in-the-loop review before downstream record updates',
+        'Phased migration and configuration plans designed to minimize operational disruption',
+        'Single sign-on and role-based access aligned with Microsoft Entra ID',
+        'Clear technical runbooks and practical user adoption guides',
       ],
-      relatedServiceIds: ['ai-integration', 'custom-apps'],
+      relatedServiceIds: ['enterprise-software-rollout'],
     },
     {
       id: 'custom-internal-apps',
-      category: 'Custom Engineering',
-      title: 'Custom internal business applications',
+      category: 'Software Engineering',
+      title: 'Custom internal portals and line-of-business applications',
       summary:
-        'Build focused portals, scheduling tools, and line-of-business interfaces tailored to how your team actually operates.',
+        'Build focused web portals, operational tools, and API integrations tailored precisely to your organization’s workflows.',
       challengesSolved: [
-        'Complex spreadsheet trackers breaking as team size or data volume grows.',
-        'Disconnected systems requiring duplicate manual data entry.',
+        'Critical spreadsheet trackers breaking as data volume, compliance, or team size grows.',
+        'Disconnected enterprise software requiring duplicate manual data entry.',
       ],
       architectureHighlights: [
-        'Responsive TypeScript web interfaces with clean role permissions',
-        'REST API integrations connecting ERP, CRM, or cloud storage',
-        'Portable cloud-ready deployment architecture',
+        'Modular TypeScript web applications with clean role-based permissions',
+        'Resilient REST API integrations linking ERP, CRM, and cloud data stores',
+        'Maintainable cloud-ready deployment architecture',
       ],
-      relatedServiceIds: ['custom-apps', 'web-experiences'],
+      relatedServiceIds: ['enterprise-software-rollout', 'managed-support'],
     },
     {
       id: 'reporting-dashboards',
       category: 'Data & Visibility',
-      title: 'Reporting and management dashboards',
+      title: 'Enterprise data integration and operational dashboards',
       summary:
-        'Consolidate operational metrics into clear, consistent dashboards so leadership and operations teams share one view of performance.',
+        'Consolidate fragmented operational data into consistent dashboards and automated reports so leadership works from a single source of truth.',
       challengesSolved: [
-        'Hours spent weekly compiling recurring operational spreadsheets.',
-        'Delayed insight into workflow queues, capacity, or service delivery.',
+        'Hours spent weekly compiling recurring management reports from manual exports.',
+        'Conflicting metric definitions across finance, operations, and delivery teams.',
       ],
       architectureHighlights: [
         'Automated data ingestion and normalization pipelines',
-        'Role-tailored KPI views with consistent definitions',
+        'Consistent KPI definitions tailored to operational decision-making',
         'Scheduled reporting exports for stakeholder reviews',
       ],
-      relatedServiceIds: ['data-reporting', 'power-platform'],
+      relatedServiceIds: ['ai-implementation', 'enterprise-software-rollout'],
     },
     {
-      id: 'm365-modernization',
-      category: 'Cloud Foundations',
-      title: 'Microsoft 365 modernization',
+      id: 'managed-operations-reliability',
+      category: 'Managed Support',
+      title: 'Proactive application monitoring and root-cause maintenance',
       summary:
-        'Reorganize legacy file servers, permissions, and collaboration habits into a governed, modern Microsoft 365 environment.',
+        'Protect business continuity after go-live through structured monitoring, incident triage, root-cause fixes, and performance tuning.',
       challengesSolved: [
-        'Aging on-premises file shares with brittle permissions and VPN friction.',
-        'Sprawl across Teams channels and unmonitored external links.',
+        'Recurring integration failures or slow workflows disrupting everyday operations.',
+        'Unplanned troubleshooting pulling internal teams away from strategic priorities.',
       ],
       architectureHighlights: [
-        'Structured content migration and permission cleanup',
-        'Entra ID conditional access and identity alignment',
-        'Practical governance standards and team adoption guidance',
+        'Operational health monitoring and structured incident escalation paths',
+        'Methodical root-cause analysis preventing repeat failures',
+        'Scheduled maintenance, dependency updates, and performance optimization',
       ],
-      relatedServiceIds: ['microsoft-365-cloud', 'digital-transformation'],
+      relatedServiceIds: ['managed-support'],
     },
   ] as SolutionItem[],
 
   insights: [
     {
       id: 'practical-ai-workflows',
-      slug: 'practical-ai-workflows-without-disruption',
-      category: 'AI & Automation',
+      slug: 'practical-ai-implementation-for-real-roi',
+      category: 'AI Implementation',
       statusLabel: 'Sample Article',
       readTime: '4 min read',
-      title: 'Integrating AI Into Business Workflows Without Disrupting Core Operations',
+      title: 'Integrating AI Into Enterprise Workflows Without Disrupting Core Operations',
       excerpt:
-        'Why starting with structured document intake, triage, and human-reviewed drafts outperforms standalone AI experiments.',
+        'Why structured document intake, workflow triage, and human-reviewed automation consistently outperform standalone AI experiments.',
       keyTakeaways: [
-        'Anchor AI steps inside existing workflows rather than creating separate tools employees forget to open.',
-        'Treat permissions, data residency, and verification checkpoints as design requirements from day one.',
-        'Measure cycle-time reduction and error rates on one clear process before expanding scope.',
+        'Embed AI steps directly inside existing business systems rather than creating isolated tools teams forget to use.',
+        'Treat permissions, data boundaries, and human verification checkpoints as core architecture requirements.',
+        'Validate operational accuracy and time savings on one high-friction workflow before scaling.',
       ],
       bodyParagraphs: [
-        'Many organizations want to evaluate AI but hesitate when proposals sound disconnected from daily operations. In practice, the most dependable early uses rarely require rebuilding core systems.',
-        'Focused improvements—such as extracting structured fields from incoming PDFs, summarizing long service histories before a handoff, or routing support requests by topic—fit neatly into existing approval and Microsoft 365 workflows.',
-        'Keeping a human review step before final record updates builds operational trust while steadily reducing manual preparation work.',
+        'Many organizations want to adopt AI practically but hesitate when proposals sound disconnected from daily operational constraints. In practice, dependable enterprise AI implementations rarely require replacing core software.',
+        'Targeted workflows—such as extracting structured fields from incoming documents, routing operational requests by context, or surfacing authoritative internal policies—integrate cleanly into existing cloud and application pipelines.',
+        'Maintaining clear human verification steps before critical downstream updates builds organizational trust while steadily reducing manual preparation effort.',
       ],
     },
     {
-      id: 'sharepoint-architecture',
-      slug: 'sharepoint-information-architecture-that-scales',
-      category: 'Microsoft 365 & SharePoint',
+      id: 'structured-software-rollout',
+      slug: 'structured-enterprise-software-rollout-governance',
+      category: 'Enterprise Software Rollout',
       statusLabel: 'Sample Article',
       readTime: '5 min read',
-      title: 'Designing SharePoint Information Architecture Teams Actually Maintain',
+      title: 'Planning Enterprise Software Rollouts for Continuity, Governance, and Adoption',
       excerpt:
-        'Moving away from deep nested folders toward flat site structures, clear ownership, and sustainable permissions.',
+        'Aligning identity controls, phased cutovers, and practical team documentation before deployment day.',
       keyTakeaways: [
-        'Flat hub-and-site structures adapt far better to organizational changes than rigid folder trees.',
-        'Consistent metadata reduces duplicate copies and clarifies which document is authoritative.',
-        'Assigning site owners and periodic access reviews prevents permission sprawl over time.',
+        'Map real operational workflows and access roles before configuring permissions or migrating records.',
+        'Sequence rollouts in verifiable phases to reduce operational disruption and validate integrations early.',
+        'Pair technical architecture with clear documentation so teams adopt new tools confidently.',
       ],
       bodyParagraphs: [
-        'When a digital workplace feels hard to search, the underlying cause is usually structure rather than software capability. Replicating legacy network-drive folder hierarchies directly into SharePoint often carries old friction into a new platform.',
-        'A cleaner pattern pairs dedicated department or function sites with purposeful document libraries, lightweight metadata columns, and group-based permissions managed through Microsoft Entra ID.',
-        'When staff can trust search results and understand where new files belong, intranet adoption happens naturally without constant reminders.',
+        'When an enterprise software rollout struggles, the root cause is usually alignment rather than software capability. Migrating legacy processes directly into new tools without clarifying ownership often carries old friction forward.',
+        'A disciplined rollout establishes identity governance, data structure, and integration tests upfront, then introduces workflows in measured stages with direct user feedback.',
+        'Clear documentation and role-aligned permissions turn software deployment from an administrative disruption into a dependable operational upgrade.',
       ],
     },
     {
       id: 'when-to-build-custom-apps',
-      slug: 'when-spreadsheets-and-saas-reach-their-limit',
-      category: 'Custom Applications',
+      slug: 'custom-software-versus-off-the-shelf-integrations',
+      category: 'Software Architecture',
       statusLabel: 'Sample Article',
       readTime: '4 min read',
-      title: 'Recognizing When Spreadsheets and Off-the-Shelf Tools Hold Operations Back',
+      title: 'Deciding Between Workflow Configuration, System Integration, and Custom Software',
       excerpt:
-        'A practical framework for deciding between Power Platform configuration, system integration, and custom web applications.',
+        'A practical architectural framework for choosing maintainable enterprise solutions as operational complexity grows.',
       keyTakeaways: [
-        'Not every workflow gap calls for custom software—Power Apps and Power Automate often cover internal forms cleanly.',
-        'Custom web applications make sense when external users, complex integrations, or specialized interfaces are central.',
-        'Designing around clean APIs protects your investment as connected tools evolve.',
+        'Use cloud workflow automation when processes align cleanly with existing Microsoft 365 and enterprise platforms.',
+        'Invest in custom applications when specialized interfaces, external portals, or multi-system orchestration are central.',
+        'Build around clean APIs so individual platforms can evolve without forcing full system rewrites.',
       ],
       bodyParagraphs: [
-        'Growing organizations routinely outgrow shared spreadsheets long before they feel ready for major enterprise software. Manual version reconciliation, broken formulas, and missing audit history quietly consume hours every week.',
-        'Choosing the right response depends on audience, integration complexity, and lifecycle needs. Internal workflows tied closely to Microsoft 365 data often map well to Power Platform, while specialized portals or multi-system hubs benefit from custom TypeScript web applications.',
-        'Evaluating total maintenance effort alongside initial build cost helps ensure the solution stays practical years after launch.',
+        'Growing organizations routinely outgrow shared spreadsheets and manual workarounds long before they require monolithic enterprise suites. Broken formulas, duplicate entry, and missing audit trails quietly erode productivity.',
+        'Selecting the right architectural tier depends on user roles, integration depth, and long-term maintenance capacity. Combining structured workflow automation with targeted custom engineering often delivers the cleanest balance of speed and durability.',
+        'Evaluating lifecycle support alongside initial delivery helps ensure software remains practical years after launch.',
       ],
     },
     {
-      id: 'digital-modernization-roadmap',
-      slug: 'sequencing-a-practical-modernization-roadmap',
-      category: 'Digital Strategy',
-      statusLabel: 'Draft Framework',
-      readTime: '5 min read',
-      title: 'Sequencing a Practical Digital Modernization Roadmap for Mid-Sized Teams',
+      id: 'proactive-managed-support',
+      slug: 'root-cause-reliability-in-managed-support',
+      category: 'Managed Support',
+      statusLabel: 'Sample Article',
+      readTime: '4 min read',
+      title: 'Moving From Reactive Fixes to Root-Cause Operational Reliability',
       excerpt:
-        'How to prioritize identity foundations, quick workflow wins, and long-term application modernization without overwhelming staff.',
+        'How structured monitoring, incident diagnostics, and disciplined maintenance protect day-to-day software performance.',
       keyTakeaways: [
-        'Stabilize identity, access hygiene, and core cloud storage before layering automation.',
-        'Deliver visible, low-risk operational improvements early to build internal momentum.',
-        'Document architecture decisions plainly so internal stakeholders retain full clarity.',
+        'Surface integration errors and performance bottlenecks early through targeted application monitoring.',
+        'Document root-cause findings and structural fixes instead of relying on repeated manual restarts.',
+        'Schedule ongoing maintenance cycles so dependencies, permissions, and workflows stay healthy.',
       ],
       bodyParagraphs: [
-        'Digital transformation stalls when roadmaps try to change every system simultaneously. Teams end up managing overlapping migrations while still trying to serve customers.',
-        'A phased sequence—starting with identity and information structure, followed by targeted workflow automation, and then custom integration or reporting—keeps operational risk low and makes each step easier to validate.',
-        'Clear milestones and transparent scope allow leadership to adjust priorities as business conditions change.',
+        'Launching a new application or automation workflow is only the beginning of its operational lifecycle. Over time, API updates, schema changes, and growing data volumes introduce subtle friction if left unmonitored.',
+        'Effective managed support combines proactive observability with methodical root-cause analysis—identifying why an incident occurred and eliminating the underlying weakness.',
+        'Consistent post-launch stewardship preserves both software performance and user confidence across the organization.',
       ],
     },
   ] as InsightArticle[],
 
   finalCta: {
-    heading: "Let's Build Something That Makes a Difference.",
+    heading: 'Ready to Align Strategy With Intelligent Execution?',
     supportingText:
-      'Have a business process to improve, an application to build, or an opportunity to put AI to work? Let’s discuss your goals.',
-    buttonLabel: 'Start a Conversation',
+      'Discuss your AI implementation, enterprise software rollout, or ongoing support requirements with KRUSONE.',
+    buttonLabel: 'Discuss Your Project',
     buttonPath: '/contact',
   },
 };

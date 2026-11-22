@@ -31,31 +31,35 @@ export function InsightsPage() {
     <>
       <SeoHead
         title="Insights"
-        description={`Sample articles and technical notes from ${siteConfig.brand.companyName} covering AI workflows, SharePoint architecture, custom apps, and digital strategy.`}
+        description={`Sample editorial articles and architecture notes from ${siteConfig.brand.companyName} covering AI implementation, enterprise software rollout, and managed support.`}
       />
 
-      <section className="border-b border-[#031634]/10 bg-white pt-12 pb-14 sm:pt-16 sm:pb-16 dark:border-white/10 dark:bg-black">
+      <section className="border-b border-[#0F172A]/10 bg-white pt-12 pb-14 sm:pt-16 sm:pb-16 dark:border-white/10 dark:bg-[#0B1117]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-wide text-[#00876A] dark:text-[#00CBA0]">
-                Insights · Sample Editorial Layout
+              <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
+                Insights
+                <span aria-hidden="true" className="mx-2 text-[#0F172A]/30 dark:text-slate-600">
+                  ·
+                </span>
+                Sample Editorial Layout
               </p>
-              <h1 className="mt-3 font-display text-[clamp(2rem,3.5vw,3rem)] font-bold tracking-tight text-[#031634] text-balance dark:text-white">
-                Practical Notes on Systems, Automation, and Applied AI
+              <h1 className="mt-3 font-display text-[clamp(2rem,3.5vw,3rem)] font-bold tracking-tight text-[#0F172A] text-balance dark:text-white">
+                Practical Notes on Enterprise AI, Software Rollout, and Reliability
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#031634]/80 sm:text-lg dark:text-zinc-300">
-                The articles below are clearly labelled sample drafts illustrating the editorial structure for future guides on AI integration, Microsoft 365, SharePoint, and application engineering.
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#0F172A]/75 sm:text-lg dark:text-slate-300">
+                The articles below are clearly labelled sample drafts illustrating the editorial format for {siteConfig.brand.companyName} technical guides on AI implementation, software architecture, and ongoing operational support.
               </p>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#031634]/10 aspect-[4/3] dark:border-white/15">
+              <div className="overflow-hidden rounded-2xl border border-[#0F172A]/10 aspect-[4/3] dark:border-white/10">
                 <ResilientImage
                   src={siteConfig.assets.insightsVisual}
-                  alt="Minimalist glass prisms and geometric blocks casting teal and amber light"
+                  alt="Minimalist geometric prisms casting emerald and cyan architectural light"
                   className="h-full w-full object-cover"
-                  fallbackTitle="Technical Insights"
+                  fallbackTitle={`${siteConfig.brand.companyName} — Insights`}
                   priority
                 />
               </div>
@@ -76,8 +80,8 @@ export function InsightsPage() {
                 onClick={() => setActiveCategory(category)}
                 className={`whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                   activeCategory === category
-                    ? 'bg-[#031634] text-white dark:bg-[#00CBA0] dark:text-black'
-                    : 'border border-[#031634]/15 bg-[#F3F3FF] text-[#031634] hover:bg-[#E7E7FA] dark:border-white/15 dark:bg-[#111111] dark:text-zinc-300 dark:hover:bg-[#1C1C1C]'
+                    ? 'bg-[#0F172A] text-white dark:bg-gradient-to-r dark:from-[#10B981] dark:to-[#06B6D4] dark:text-[#07131A]'
+                    : 'border border-[#0F172A]/15 bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#121A22] dark:text-slate-300 dark:hover:bg-[#1F282F]'
                 }`}
               >
                 {category}
@@ -93,11 +97,11 @@ export function InsightsPage() {
             {visibleArticles.map((article) => (
               <article
                 key={article.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#031634]/10 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-[#0A0A0A]"
+                className="flex flex-col justify-between rounded-2xl border border-[#0F172A]/10 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-[#121A22]"
               >
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#031634]/65 dark:text-zinc-400">
-                    <span className="font-semibold text-[#00876A] dark:text-[#00CBA0]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#0F172A]/60 dark:text-slate-400">
+                    <span className="font-semibold text-[#059669] dark:text-[#22D3EE]">
                       {article.category}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -106,20 +110,20 @@ export function InsightsPage() {
                     <span>{article.readTime}</span>
                   </div>
 
-                  <h2 className="mt-3 font-display text-xl font-semibold text-[#031634] text-balance dark:text-white">
+                  <h2 className="mt-3 font-display text-xl font-semibold text-[#0F172A] text-balance dark:text-white">
                     {article.title}
                   </h2>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#031634]/80 dark:text-zinc-300">
+                  <p className="mt-3 text-sm leading-relaxed text-[#0F172A]/75 dark:text-slate-300">
                     {article.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#031634]/10 pt-5 dark:border-white/10">
+                <div className="mt-6 border-t border-[#0F172A]/10 pt-5 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => setSelectedArticle(article)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00876A] transition-colors hover:text-[#031634] dark:text-[#00CBA0] dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#059669] transition-colors hover:text-[#0F172A] dark:text-[#22D3EE] dark:hover:text-white"
                   >
                     <span>Read Sample Article</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -136,16 +140,16 @@ export function InsightsPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="article-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1117]/75 p-4 backdrop-blur-sm"
           onClick={() => setSelectedArticle(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#031634]/15 bg-white p-6 shadow-xl sm:p-8 dark:border-white/15 dark:bg-[#0A0A0A]"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#0F172A]/15 bg-white p-6 shadow-xl sm:p-8 dark:border-white/15 dark:bg-[#121A22]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#031634]/65 dark:text-zinc-400">
-                <span className="font-semibold text-[#00876A] dark:text-[#00CBA0]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#0F172A]/60 dark:text-slate-400">
+                <span className="font-semibold text-[#059669] dark:text-[#22D3EE]">
                   {selectedArticle.category}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -157,7 +161,7 @@ export function InsightsPage() {
                 type="button"
                 onClick={() => setSelectedArticle(null)}
                 aria-label="Close article reader"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#031634]/15 text-[#031634] transition-colors hover:bg-[#F3F3FF] dark:border-white/15 dark:text-zinc-300 dark:hover:bg-[#161616] dark:hover:text-white"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#0F172A]/15 text-[#0F172A] transition-colors hover:bg-[#F8FAFC] dark:border-white/15 dark:text-slate-300 dark:hover:bg-[#1F282F] dark:hover:text-white"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -165,26 +169,26 @@ export function InsightsPage() {
 
             <h2
               id="article-modal-title"
-              className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#031634] dark:text-white"
+              className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-white"
             >
               {selectedArticle.title}
             </h2>
 
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#031634]/85 sm:text-base dark:text-zinc-300">
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#0F172A]/85 sm:text-base dark:text-slate-300">
               {selectedArticle.bodyParagraphs.map((para, index) => (
                 <p key={index}>{para}</p>
               ))}
             </div>
 
-            <div className="mt-6 rounded-xl border border-[#031634]/10 bg-[#F3F3FF] p-5 dark:border-white/10 dark:bg-black">
-              <h3 className="font-display text-sm font-semibold text-[#031634] dark:text-white">
+            <div className="mt-6 rounded-xl border border-[#0F172A]/10 bg-[#F8FAFC] p-5 dark:border-white/10 dark:bg-[#0B1117]">
+              <h3 className="font-display text-sm font-semibold text-[#0F172A] dark:text-white">
                 Key Takeaways
               </h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#031634]/80 dark:text-zinc-300">
+              <ul className="mt-3 space-y-2 text-sm text-[#0F172A]/80 dark:text-slate-300">
                 {selectedArticle.keyTakeaways.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-[#00876A] dark:text-[#00CBA0]"
+                      className="mt-1 h-4 w-4 shrink-0 text-[#059669] dark:text-[#10B981]"
                       aria-hidden="true"
                     />
                     <span>{point}</span>
@@ -193,14 +197,14 @@ export function InsightsPage() {
               </ul>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#031634]/10 pt-5 dark:border-white/10">
-              <span className="text-xs text-[#031634]/60 dark:text-zinc-400">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#0F172A]/10 pt-5 dark:border-white/10">
+              <span className="text-xs text-[#0F172A]/60 dark:text-slate-400">
                 Sample draft content configured in src/config/siteConfig.ts
               </span>
               <Link
                 to="/contact"
                 onClick={() => setSelectedArticle(null)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#00CBA0] px-4 py-2 text-sm font-semibold text-[#031634] transition-colors hover:bg-[#00B58E] dark:text-black dark:hover:bg-[#19DDB3]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#10B981] to-[#06B6D4] px-4 py-2 text-sm font-semibold text-[#07131A] transition-opacity hover:opacity-90"
               >
                 <span>Discuss This Topic</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
