@@ -3,13 +3,12 @@ import { siteConfig } from '../config/siteConfig';
 interface BrandLogoProps {
   className?: string;
   surface?: 'auto' | 'light' | 'dark';
-  size?: 'header' | 'footer' | 'feature';
+  size?: 'header' | 'footer';
 }
 
 const sizeClasses: Record<NonNullable<BrandLogoProps['size']>, string> = {
   header: 'h-12 sm:h-14',
-  footer: 'h-16 sm:h-[76px]',
-  feature: 'h-20 sm:h-24',
+  footer: 'h-16 sm:h-[72px]',
 };
 
 export function BrandLogo({
@@ -36,31 +35,35 @@ export function BrandLogo({
 
   if (surface === 'dark') {
     return (
-      <span className={frameClass}>
-        <img
-          src={siteConfig.brand.logoDarkPath}
-          alt={siteConfig.brand.companyName}
-          className={imgClass}
-          decoding="async"
-        />
+      <span className={`inline-flex items-center rounded-lg bg-[#1F282F] px-1.5 py-0.5 ${className}`}>
+        <span className={`relative inline-block aspect-[1368/900] overflow-hidden shrink-0 select-none ${sizeClasses[size]}`}>
+          <img
+            src={siteConfig.brand.logoDarkPath}
+            alt={siteConfig.brand.companyName}
+            className={imgClass}
+            decoding="async"
+          />
+        </span>
       </span>
     );
   }
 
   return (
-    <span className={frameClass}>
-      <img
-        src={siteConfig.brand.logoLightPath}
-        alt={siteConfig.brand.companyName}
-        className={`${imgClass} block dark:hidden`}
-        decoding="async"
-      />
-      <img
-        src={siteConfig.brand.logoDarkPath}
-        alt={siteConfig.brand.companyName}
-        className={`${imgClass} hidden dark:block`}
-        decoding="async"
-      />
+    <span className="inline-flex items-center dark:rounded-lg dark:bg-[#1F282F] dark:px-1.5 dark:py-0.5">
+      <span className={frameClass}>
+        <img
+          src={siteConfig.brand.logoLightPath}
+          alt={siteConfig.brand.companyName}
+          className={`${imgClass} block dark:hidden`}
+          decoding="async"
+        />
+        <img
+          src={siteConfig.brand.logoDarkPath}
+          alt={siteConfig.brand.companyName}
+          className={`${imgClass} hidden dark:block`}
+          decoding="async"
+        />
+      </span>
     </span>
   );
 }

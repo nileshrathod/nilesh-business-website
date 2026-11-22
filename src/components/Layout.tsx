@@ -19,10 +19,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A] transition-colors duration-200 dark:bg-[#0B1117] dark:text-[#F8FAFC]">
+    <div className="flex min-h-screen flex-col bg-[#F3F3FF] text-[#031634] transition-colors duration-200 dark:bg-black dark:text-white">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg bg-gradient-to-r from-[#10B981] to-[#06B6D4] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#07131A]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#00CBA0] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#031634]"
       >
         Skip to main content
       </a>

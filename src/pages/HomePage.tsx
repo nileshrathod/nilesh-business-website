@@ -11,35 +11,31 @@ export function HomePage() {
     <>
       <SeoHead />
 
-      {/* 1. Hero Section */}
-      <section className="border-b border-[#0F172A]/10 bg-white pt-12 pb-16 sm:pt-16 sm:pb-24 dark:border-white/10 dark:bg-[#0B1117]">
+      {/* A. Hero Section */}
+      <section className="border-b border-[#031634]/10 bg-white pt-12 pb-16 sm:pt-16 sm:pb-24 dark:border-white/10 dark:bg-black">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="flex flex-col justify-center lg:col-span-7">
-              <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
-                Enterprise AI
-                <span aria-hidden="true" className="mx-2 text-[#0F172A]/30 dark:text-slate-600">
+              <p className="text-xs font-semibold tracking-wide text-[#00876A] dark:text-[#00CBA0]">
+                {siteConfig.brand.location}
+                <span aria-hidden="true" className="mx-2 text-[#031634]/35 dark:text-zinc-600">
                   ·
                 </span>
-                Software Rollout
-                <span aria-hidden="true" className="mx-2 text-[#0F172A]/30 dark:text-slate-600">
-                  ·
-                </span>
-                Managed Support
+                {siteConfig.brand.serviceArea}
               </p>
 
-              <h1 className="mt-4 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[#0F172A] text-balance dark:text-white">
+              <h1 className="mt-4 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[#031634] text-balance dark:text-white">
                 {siteConfig.hero.headline}
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#0F172A]/75 sm:text-lg dark:text-slate-300">
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#031634]/80 sm:text-lg dark:text-zinc-300">
                 {siteConfig.hero.supportingCopy}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to={siteConfig.hero.primaryCtaPath}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-gradient-to-r from-[#10B981] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-[#07131A] transition-opacity duration-150 hover:opacity-90"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#00CBA0] px-6 py-3 text-sm font-semibold text-[#031634] transition-colors duration-150 hover:bg-[#00B58E] dark:text-black dark:hover:bg-[#19DDB3]"
                 >
                   <span>{siteConfig.hero.primaryCtaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -47,24 +43,30 @@ export function HomePage() {
 
                 <Link
                   to={siteConfig.hero.secondaryCtaPath}
-                  className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap shrink-0 rounded-lg border border-[#0F172A]/20 bg-[#F8FAFC] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors duration-150 hover:bg-slate-100 dark:border-white/15 dark:bg-[#121A22] dark:text-white dark:hover:bg-[#1F282F]"
+                  className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap shrink-0 rounded-lg border border-[#031634]/20 bg-[#F3F3FF] px-6 py-3 text-sm font-semibold text-[#031634] transition-colors duration-150 hover:bg-[#E7E7FA] dark:border-white/15 dark:bg-[#0D0D0D] dark:text-white dark:hover:bg-[#181818]"
                 >
                   {siteConfig.hero.secondaryCtaLabel}
                 </Link>
               </div>
 
-              <p className="mt-8 text-xs text-[#0F172A]/60 dark:text-slate-400">
-                {siteConfig.brand.serviceArea}
+              <p className="mt-8 text-xs text-[#031634]/65 dark:text-zinc-400">
+                <span className="font-semibold text-[#031634] dark:text-[#FFC830]">
+                  {siteConfig.brand.tagline}
+                </span>
+                <span aria-hidden="true" className="mx-2">
+                  /
+                </span>
+                {siteConfig.brand.supportingMessage}
               </p>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="h-full min-h-[260px] overflow-hidden rounded-2xl border border-[#0F172A]/10 bg-[#1F282F] dark:border-white/10">
+              <div className="h-full min-h-[260px] overflow-hidden rounded-2xl border border-[#031634]/10 bg-black dark:border-white/15">
                 <ResilientImage
                   src={siteConfig.assets.heroVisual}
-                  alt="Abstract architectural visualization of interconnected enterprise AI and software systems"
+                  alt="Abstract architectural visualization of interconnected digital systems and cloud infrastructure"
                   className="h-full w-full object-cover"
-                  fallbackTitle={siteConfig.brand.companyName}
+                  fallbackTitle={`${siteConfig.brand.companyName} — Digital Architecture`}
                   priority
                 />
               </div>
@@ -73,7 +75,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Core Service Pillars */}
+      {/* B. Services Overview */}
       <section
         aria-labelledby="services-overview-heading"
         className="py-16 sm:py-24"
@@ -81,58 +83,54 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
-                Core Services
+              <p className="text-xs font-semibold tracking-wide text-[#00876A] dark:text-[#00CBA0]">
+                Services
               </p>
               <h2
                 id="services-overview-heading"
-                className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl text-balance dark:text-white"
+                className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#031634] sm:text-3xl text-balance dark:text-white"
               >
-                Three Differentiated Pillars Engineered for Enterprise Execution
+                Practical Technology Capabilities Built Around Real Operations
               </h2>
             </div>
             <Link
               to="/services"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-sm font-semibold text-[#059669] transition-colors hover:text-[#0F172A] dark:text-[#22D3EE] dark:hover:text-white"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-sm font-semibold text-[#00876A] transition-colors hover:text-[#031634] dark:text-[#00CBA0] dark:hover:text-white"
             >
               <span>View full service details</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {siteConfig.services.map((service) => (
               <article
                 key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#0F172A]/10 bg-white p-6 transition-colors duration-150 hover:border-[#10B981]/60 sm:p-8 dark:border-white/10 dark:bg-[#121A22] dark:hover:border-[#22D3EE]/50"
+                className="group flex flex-col justify-between rounded-2xl border border-[#031634]/10 bg-white p-6 transition-colors duration-150 hover:border-[#00CBA0]/60 sm:p-8 dark:border-white/10 dark:bg-[#0A0A0A] dark:hover:border-[#00CBA0]/50"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0F172A]/10 bg-[#F8FAFC] text-[#059669] dark:border-white/10 dark:bg-[#1F282F] dark:text-[#22D3EE]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#031634]/10 bg-[#F3F3FF] text-[#00876A] dark:border-white/10 dark:bg-[#141414] dark:text-[#00CBA0]">
                       <ServiceIcon icon={service.icon} className="h-5 w-5" />
                     </div>
-                    <span className="font-mono text-xs font-medium tabular-nums text-[#0F172A]/45 dark:text-slate-500">
+                    <span className="font-mono text-xs font-medium tabular-nums text-[#031634]/45 dark:text-zinc-500">
                       {service.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-xl font-semibold text-[#0F172A] dark:text-white">
+                  <h3 className="mt-5 font-display text-lg font-semibold text-[#031634] dark:text-white">
                     {service.title}
                   </h3>
 
-                  <p className="mt-2 text-xs font-medium text-[#059669] dark:text-[#22D3EE]">
-                    {service.positioning}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[#0F172A]/75 dark:text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-[#031634]/75 dark:text-zinc-300">
                     {service.shortDescription}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-[#0F172A]/10 pt-4 text-sm text-[#0F172A]/80 dark:border-white/10 dark:text-slate-300">
+                  <ul className="mt-5 space-y-2 border-t border-[#031634]/10 pt-4 text-sm text-[#031634]/75 dark:border-white/10 dark:text-zinc-400">
                     {service.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <Check
-                          className="mt-1 h-3.5 w-3.5 shrink-0 text-[#059669] dark:text-[#10B981]"
+                          className="mt-1 h-3.5 w-3.5 shrink-0 text-[#00876A] dark:text-[#00CBA0]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -144,7 +142,7 @@ export function HomePage() {
                 <div className="mt-6 pt-2">
                   <Link
                     to={`/services#${service.id}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#059669] transition-colors hover:text-[#0F172A] dark:text-[#22D3EE] dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00876A] transition-colors hover:text-[#031634] dark:text-[#00CBA0] dark:hover:text-white"
                   >
                     <span>Explore {service.title}</span>
                     <ArrowRight
@@ -159,140 +157,21 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. About KRUSONE */}
+      {/* C. Why KRUSONE */}
       <section
-        id="about"
-        aria-labelledby="about-heading"
-        className="border-y border-[#0F172A]/10 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#121A22]"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
-                {siteConfig.about.eyebrow}
-              </p>
-              <h2
-                id="about-heading"
-                className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl text-balance dark:text-white"
-              >
-                {siteConfig.about.heading}
-              </h2>
-              <p className="mt-5 text-base leading-relaxed font-medium text-[#0F172A] dark:text-slate-100">
-                {siteConfig.about.elevatorPitch}
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-[#0F172A]/75 dark:text-slate-300">
-                {siteConfig.about.supportingParagraph}
-              </p>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
-                {siteConfig.about.focusAreas.map((area) => (
-                  <div
-                    key={area.title}
-                    className="border-t border-[#0F172A]/10 pt-4 dark:border-white/10"
-                  >
-                    <h3 className="font-display text-base font-semibold text-[#0F172A] dark:text-white">
-                      {area.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#0F172A]/75 dark:text-slate-400">
-                      {area.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Our Approach */}
-      <section aria-labelledby="approach-heading" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
-              Our Approach
-            </p>
-            <h2
-              id="approach-heading"
-              className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl text-balance dark:text-white"
-            >
-              A Disciplined Delivery Lifecycle From Discovery to Continuous Improvement
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {siteConfig.approachSteps.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-[#0F172A]/10 bg-white p-6 dark:border-white/10 dark:bg-[#121A22]"
-              >
-                <span className="font-mono text-xs font-semibold tabular-nums text-[#059669] dark:text-[#22D3EE]">
-                  {item.step}. {item.name}
-                </span>
-                <p className="mt-3 font-display text-base font-semibold text-[#0F172A] dark:text-white">
-                  {item.summary}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#0F172A]/75 dark:text-slate-400">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Business Outcomes */}
-      <section
-        aria-labelledby="outcomes-heading"
-        className="border-y border-[#0F172A]/10 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#121A22]"
+        aria-labelledby="why-heading"
+        className="border-y border-[#031634]/10 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#080808]"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
-              Business Outcomes
-            </p>
-            <h2
-              id="outcomes-heading"
-              className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl text-balance dark:text-white"
-            >
-              Practical Operational Improvements Built Into Every Engagement
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {siteConfig.businessOutcomes.map((outcome) => (
-              <div
-                key={outcome.number}
-                className="rounded-2xl border border-[#0F172A]/10 bg-[#F8FAFC] p-6 dark:border-white/10 dark:bg-[#0B1117]"
-              >
-                <span className="font-mono text-xs font-semibold tabular-nums text-[#059669] dark:text-[#10B981]">
-                  {outcome.number}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-semibold text-[#0F172A] dark:text-white">
-                  {outcome.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#0F172A]/75 dark:text-slate-400">
-                  {outcome.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Why KRUSONE */}
-      <section aria-labelledby="why-heading" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
+            <p className="text-xs font-semibold tracking-wide text-[#00876A] dark:text-[#00CBA0]">
               Why {siteConfig.brand.companyName}
             </p>
             <h2
               id="why-heading"
-              className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl text-balance dark:text-white"
+              className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#031634] sm:text-3xl text-balance dark:text-white"
             >
-              Enterprise-Aware Design Grounded in Practical Execution
+              Built for Organizations That Value Clarity, Reliability, and Measurable Progress
             </h2>
           </div>
 
@@ -300,15 +179,15 @@ export function HomePage() {
             {siteConfig.whyPrinciples.map((principle) => (
               <div
                 key={principle.number}
-                className="border-t border-[#0F172A]/10 pt-5 dark:border-white/10"
+                className="border-t border-[#031634]/10 pt-5 dark:border-white/10"
               >
-                <span className="font-mono text-xs font-semibold tabular-nums text-[#059669] dark:text-[#22D3EE]">
+                <span className="font-mono text-xs font-semibold tabular-nums text-[#00876A] dark:text-[#FFC830]">
                   {principle.number}
                 </span>
-                <h3 className="mt-2 font-display text-base font-semibold text-[#0F172A] dark:text-white">
+                <h3 className="mt-2 font-display text-base font-semibold text-[#031634] dark:text-white">
                   {principle.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#0F172A]/75 dark:text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-[#031634]/75 dark:text-zinc-400">
                   {principle.description}
                 </p>
               </div>
@@ -317,26 +196,65 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Technology Ecosystem */}
+      {/* D. Our Approach */}
+      <section aria-labelledby="approach-heading" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-[#00876A] dark:text-[#00CBA0]">
+              Our Approach
+            </p>
+            <h2
+              id="approach-heading"
+              className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#031634] sm:text-3xl text-balance dark:text-white"
+            >
+              A Structured Four-Step Delivery Process
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {siteConfig.approachSteps.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-[#031634]/10 bg-white p-6 dark:border-white/10 dark:bg-[#0A0A0A]"
+              >
+                <span className="font-mono text-xs font-semibold tabular-nums text-[#00876A] dark:text-[#00CBA0]">
+                  Step {item.step}
+                </span>
+                <h3 className="mt-3 font-display text-xl font-semibold text-[#031634] dark:text-white">
+                  {item.name}
+                </h3>
+                <p className="mt-2 text-sm font-medium text-[#031634] dark:text-zinc-200">
+                  {item.summary}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#031634]/75 dark:text-zinc-400">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* E. Technology Ecosystem */}
       <section
         aria-labelledby="ecosystem-heading"
-        className="border-y border-[#0F172A]/10 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#121A22]"
+        className="border-y border-[#031634]/10 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#080808]"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-wide text-[#059669] dark:text-[#22D3EE]">
-                Technology Foundations
+              <p className="text-xs font-semibold tracking-wide text-[#00876A] dark:text-[#00CBA0]">
+                Technology Ecosystem
               </p>
               <h2
                 id="ecosystem-heading"
-                className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl text-balance dark:text-white"
+                className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#031634] sm:text-3xl text-balance dark:text-white"
               >
-                Platforms and Engineering Capabilities Across Your Stack
+                Platforms and Engineering Foundations We Work With
               </h2>
             </div>
-            <p className="max-w-md text-xs leading-relaxed text-[#0F172A]/60 dark:text-slate-400">
-              Technologies listed below reflect engineering capabilities and integration focus, not official vendor endorsements or partnership tiers.
+            <p className="max-w-md text-xs leading-relaxed text-[#031634]/65 dark:text-zinc-400">
+              Technologies listed below reflect service capabilities and integration focus, not official vendor endorsements or partnership tiers.
             </p>
           </div>
 
@@ -344,16 +262,16 @@ export function HomePage() {
             {siteConfig.technologyEcosystem.map((tech) => (
               <div
                 key={tech.id}
-                className="flex items-center gap-4 rounded-xl border border-[#0F172A]/10 bg-[#F8FAFC] p-4 dark:border-white/10 dark:bg-[#0B1117]"
+                className="flex items-center gap-4 rounded-xl border border-[#031634]/10 bg-[#F3F3FF]/70 p-4 dark:border-white/10 dark:bg-[#111111]"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#0F172A]/10 bg-white text-[#059669] dark:border-white/10 dark:bg-[#1F282F] dark:text-[#22D3EE]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#031634]/10 bg-white text-[#00876A] dark:border-white/10 dark:bg-black dark:text-[#00CBA0]">
                   <TechIcon icon={tech.icon} className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="truncate font-display text-sm font-semibold text-[#0F172A] dark:text-white">
+                  <h3 className="truncate font-display text-sm font-semibold text-[#031634] dark:text-white">
                     {tech.name}
                   </h3>
-                  <p className="truncate text-xs text-[#0F172A]/65 dark:text-slate-400">
+                  <p className="truncate text-xs text-[#031634]/65 dark:text-zinc-400">
                     {tech.category}
                   </p>
                 </div>
@@ -363,7 +281,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. Contact CTA */}
+      {/* F. Final CTA */}
       <FinalCtaSection />
     </>
   );

@@ -23,17 +23,11 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
   const formEndpoint = siteConfig.contact.formEndpoint;
   const isFormConfigured = Boolean(formEndpoint);
 
-  const serviceOptions = siteConfig.services.map((s) => s.title);
-  const initialService =
-    defaultService && serviceOptions.includes(defaultService)
-      ? defaultService
-      : defaultService || siteConfig.services[0]?.title || '';
-
   const [values, setValues] = useState<FormValues>({
     fullName: '',
     businessEmail: '',
     companyName: '',
-    serviceOfInterest: initialService,
+    serviceOfInterest: defaultService || siteConfig.services[0]?.title || '',
     projectDetails: '',
     consent: false,
     honeypot: '',
@@ -173,9 +167,10 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
     }
   };
 
+  const serviceTitles = siteConfig.services.map((s) => s.title);
   const isCustomDefaultService =
     Boolean(values.serviceOfInterest) &&
-    !serviceOptions.includes(values.serviceOfInterest) &&
+    !serviceTitles.includes(values.serviceOfInterest) &&
     values.serviceOfInterest !== 'General Inquiry / Multiple Services';
 
   if (status === 'success') {
@@ -183,36 +178,36 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-[#10B981]/40 bg-[#10B981]/10 p-6 sm:p-8 dark:border-[#10B981]/30 dark:bg-[#10B981]/10"
+        className="rounded-2xl border border-[#00CBA0]/40 bg-[#00CBA0]/10 p-6 sm:p-8 dark:border-[#00CBA0]/30 dark:bg-[#00CBA0]/10"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2
-            className="mt-0.5 h-6 w-6 shrink-0 text-[#059669] dark:text-[#10B981]"
+            className="mt-0.5 h-6 w-6 shrink-0 text-[#00876A] dark:text-[#00CBA0]"
             aria-hidden="true"
           />
           <div className="space-y-3">
-            <h3 className="font-display text-lg font-semibold text-[#0F172A] dark:text-white">
+            <h3 className="font-display text-lg font-semibold text-[#031634] dark:text-white">
               Inquiry Sent
             </h3>
-            <p className="text-sm leading-relaxed text-[#0F172A]/80 dark:text-slate-300">
+            <p className="text-sm leading-relaxed text-[#031634]/80 dark:text-zinc-300">
               Thank you for contacting {siteConfig.brand.companyName}. Your inquiry regarding{' '}
-              <span className="font-medium text-[#0F172A] dark:text-white">
+              <span className="font-medium text-[#031634] dark:text-white">
                 {submittedReference}
               </span>{' '}
               has been submitted and an email notification has been triggered.
             </p>
-            <p className="text-xs leading-relaxed text-[#0F172A]/70 dark:text-slate-400">
+            <p className="text-xs leading-relaxed text-[#031634]/70 dark:text-zinc-400">
               Need to add urgent context? Email{' '}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="font-medium text-[#059669] underline dark:text-[#22D3EE]"
+                className="font-medium text-[#00876A] underline dark:text-[#00CBA0]"
               >
                 {siteConfig.contact.email}
               </a>{' '}
               or call{' '}
               <a
                 href={siteConfig.contact.phoneHref}
-                className="font-medium text-[#059669] underline dark:text-[#22D3EE]"
+                className="font-medium text-[#00876A] underline dark:text-[#00CBA0]"
               >
                 {siteConfig.contact.phone}
               </a>
@@ -221,7 +216,7 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
             <button
               type="button"
               onClick={() => setStatus('idle')}
-              className="mt-2 inline-flex items-center rounded-lg border border-[#0F172A]/15 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC] dark:border-white/15 dark:bg-[#0B1117] dark:text-white dark:hover:bg-[#1F282F]"
+              className="mt-2 inline-flex items-center rounded-lg border border-[#031634]/15 bg-white px-4 py-2 text-sm font-medium text-[#031634] transition-colors hover:bg-[#F3F3FF] dark:border-white/15 dark:bg-black dark:text-white dark:hover:bg-[#141414]"
             >
               Send Another Inquiry
             </button>
@@ -234,9 +229,9 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {!isFormConfigured && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-[#0F172A] dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-slate-200">
+        <div className="flex items-start gap-3 rounded-xl border border-[#FFC830]/60 bg-[#FFC830]/15 p-4 text-xs leading-relaxed text-[#031634] dark:border-[#FFC830]/35 dark:bg-[#FFC830]/10 dark:text-zinc-200">
           <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#9A7100] dark:text-[#FFC830]"
             aria-hidden="true"
           />
           <div className="space-y-1.5">
@@ -248,14 +243,14 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
               Until configured, please send inquiries directly to{' '}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="font-semibold underline hover:text-[#059669] dark:hover:text-[#22D3EE]"
+                className="font-semibold underline hover:text-[#00876A] dark:hover:text-[#00CBA0]"
               >
                 {siteConfig.contact.email}
               </a>{' '}
               or call{' '}
               <a
                 href={siteConfig.contact.phoneHref}
-                className="font-semibold underline hover:text-[#059669] dark:hover:text-[#22D3EE]"
+                className="font-semibold underline hover:text-[#00876A] dark:hover:text-[#00CBA0]"
               >
                 {siteConfig.contact.phone}
               </a>
@@ -277,7 +272,7 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
           <div className="flex flex-wrap items-center gap-3 pl-6 text-xs">
             <a
               href={buildFallbackMailtoHref()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-red-300 bg-white px-3 py-1.5 font-semibold text-red-900 transition-colors hover:bg-red-100 dark:border-red-800 dark:bg-[#0B1117] dark:text-red-200 dark:hover:bg-red-950"
+              className="inline-flex items-center gap-1.5 rounded-md border border-red-300 bg-white px-3 py-1.5 font-semibold text-red-900 transition-colors hover:bg-red-100 dark:border-red-800 dark:bg-black dark:text-red-200 dark:hover:bg-red-950"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Open in Email App ({siteConfig.contact.email})</span>
@@ -310,7 +305,7 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-fullName"
-            className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+            className="block text-sm font-medium text-[#031634] dark:text-zinc-200"
           >
             Full name <span className="text-red-600 dark:text-red-400">*</span>
           </label>
@@ -325,10 +320,10 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? 'error-fullName' : undefined}
             placeholder="Alex Morgan"
-            className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors bg-white dark:bg-[#0B1117] dark:text-white dark:placeholder:text-slate-500 ${
+            className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#031634] placeholder:text-[#031634]/40 transition-colors bg-white dark:bg-black dark:text-white dark:placeholder:text-zinc-500 ${
               errors.fullName
                 ? 'border-red-500 dark:border-red-500'
-                : 'border-[#0F172A]/20 hover:border-[#0F172A]/40 dark:border-white/15 dark:hover:border-white/30'
+                : 'border-[#031634]/20 hover:border-[#031634]/40 dark:border-white/15 dark:hover:border-white/30'
             }`}
           />
           {errors.fullName && (
@@ -345,7 +340,7 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-businessEmail"
-            className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+            className="block text-sm font-medium text-[#031634] dark:text-zinc-200"
           >
             Business email <span className="text-red-600 dark:text-red-400">*</span>
           </label>
@@ -360,10 +355,10 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
             aria-invalid={Boolean(errors.businessEmail)}
             aria-describedby={errors.businessEmail ? 'error-businessEmail' : undefined}
             placeholder="alex@company.com"
-            className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors bg-white dark:bg-[#0B1117] dark:text-white dark:placeholder:text-slate-500 ${
+            className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#031634] placeholder:text-[#031634]/40 transition-colors bg-white dark:bg-black dark:text-white dark:placeholder:text-zinc-500 ${
               errors.businessEmail
                 ? 'border-red-500 dark:border-red-500'
-                : 'border-[#0F172A]/20 hover:border-[#0F172A]/40 dark:border-white/15 dark:hover:border-white/30'
+                : 'border-[#031634]/20 hover:border-[#031634]/40 dark:border-white/15 dark:hover:border-white/30'
             }`}
           />
           {errors.businessEmail && (
@@ -382,10 +377,10 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
         <div>
           <label
             htmlFor="contact-companyName"
-            className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+            className="block text-sm font-medium text-[#031634] dark:text-zinc-200"
           >
             Company name{' '}
-            <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-normal text-[#031634]/55 dark:text-zinc-500">
               (optional)
             </span>
           </label>
@@ -397,14 +392,14 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
             value={values.companyName}
             onChange={(e) => handleChange('companyName', e.target.value)}
             placeholder="Organization or team name"
-            className="mt-1.5 block w-full rounded-lg border border-[#0F172A]/20 bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors hover:border-[#0F172A]/40 dark:border-white/15 dark:bg-[#0B1117] dark:text-white dark:placeholder:text-slate-500 dark:hover:border-white/30"
+            className="mt-1.5 block w-full rounded-lg border border-[#031634]/20 bg-white px-3.5 py-2.5 text-sm text-[#031634] placeholder:text-[#031634]/40 transition-colors hover:border-[#031634]/40 dark:border-white/15 dark:bg-black dark:text-white dark:placeholder:text-zinc-500 dark:hover:border-white/30"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-service"
-            className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+            className="block text-sm font-medium text-[#031634] dark:text-zinc-200"
           >
             Service of interest <span className="text-red-600 dark:text-red-400">*</span>
           </label>
@@ -416,10 +411,10 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
             onChange={(e) => handleChange('serviceOfInterest', e.target.value)}
             aria-invalid={Boolean(errors.serviceOfInterest)}
             aria-describedby={errors.serviceOfInterest ? 'error-service' : undefined}
-            className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition-colors dark:bg-[#0B1117] dark:text-white ${
+            className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#031634] transition-colors dark:bg-black dark:text-white ${
               errors.serviceOfInterest
                 ? 'border-red-500 dark:border-red-500'
-                : 'border-[#0F172A]/20 hover:border-[#0F172A]/40 dark:border-white/15 dark:hover:border-white/30'
+                : 'border-[#031634]/20 hover:border-[#031634]/40 dark:border-white/15 dark:hover:border-white/30'
             }`}
           >
             {isCustomDefaultService && (
@@ -451,7 +446,7 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
       <div>
         <label
           htmlFor="contact-projectDetails"
-          className="block text-sm font-medium text-[#0F172A] dark:text-slate-200"
+          className="block text-sm font-medium text-[#031634] dark:text-zinc-200"
         >
           Project details <span className="text-red-600 dark:text-red-400">*</span>
         </label>
@@ -464,11 +459,11 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
           onChange={(e) => handleChange('projectDetails', e.target.value)}
           aria-invalid={Boolean(errors.projectDetails)}
           aria-describedby={errors.projectDetails ? 'error-projectDetails' : undefined}
-          placeholder="Briefly describe the workflow, enterprise system, or AI initiative you would like to discuss..."
-          className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors bg-white dark:bg-[#0B1117] dark:text-white dark:placeholder:text-slate-500 ${
+          placeholder="Briefly describe the workflow, system, or business challenge you would like to discuss..."
+          className={`mt-1.5 block w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#031634] placeholder:text-[#031634]/40 transition-colors bg-white dark:bg-black dark:text-white dark:placeholder:text-zinc-500 ${
             errors.projectDetails
               ? 'border-red-500 dark:border-red-500'
-              : 'border-[#0F172A]/20 hover:border-[#0F172A]/40 dark:border-white/15 dark:hover:border-white/30'
+              : 'border-[#031634]/20 hover:border-[#031634]/40 dark:border-white/15 dark:hover:border-white/30'
           }`}
         />
         {errors.projectDetails && (
@@ -492,11 +487,11 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
             onChange={(e) => handleChange('consent', e.target.checked)}
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? 'error-consent' : 'privacy-note'}
-            className="mt-1 h-4 w-4 rounded border-[#0F172A]/30 text-[#059669] focus:ring-[#10B981] dark:border-white/25 dark:bg-[#0B1117]"
+            className="mt-1 h-4 w-4 rounded border-[#031634]/30 text-[#00876A] focus:ring-[#00CBA0] dark:border-white/25 dark:bg-black"
           />
           <label
             htmlFor="contact-consent"
-            className="text-xs leading-relaxed text-[#0F172A]/75 dark:text-slate-400"
+            className="text-xs leading-relaxed text-[#031634]/75 dark:text-zinc-400"
           >
             I consent to {siteConfig.brand.companyName} using the information submitted in this form to respond to my inquiry.
           </label>
@@ -517,7 +512,7 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
           type="submit"
           disabled={status === 'submitting'}
           aria-busy={status === 'submitting'}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#10B981] to-[#06B6D4] px-6 py-2.5 text-sm font-semibold text-[#07131A] transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#00CBA0] px-6 py-2.5 text-sm font-semibold text-[#031634] transition-colors duration-150 hover:bg-[#00B58E] disabled:cursor-not-allowed disabled:opacity-70 dark:text-black dark:hover:bg-[#19DDB3]"
         >
           {status === 'submitting' ? (
             <>
@@ -529,7 +524,7 @@ export function ContactForm({ defaultService = '' }: ContactFormProps) {
           )}
         </button>
 
-        <p id="privacy-note" className="text-xs text-[#0F172A]/60 dark:text-slate-400">
+        <p id="privacy-note" className="text-xs text-[#031634]/60 dark:text-zinc-400">
           No submitted data is retained in browser storage.
         </p>
       </div>

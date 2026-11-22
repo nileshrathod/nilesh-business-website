@@ -17,20 +17,10 @@ import {
 } from 'lucide-react';
 import { ServiceIconKey, TechIconKey } from '../config/siteConfig';
 
-export function ServiceIcon({
-  icon,
-  className = 'h-5 w-5',
-}: {
-  icon: ServiceIconKey;
-  className?: string;
-}) {
+export function ServiceIcon({ icon, className = 'h-5 w-5' }: { icon: ServiceIconKey; className?: string }) {
   switch (icon) {
     case 'sparkles':
       return <Sparkles className={className} aria-hidden="true" />;
-    case 'layers':
-      return <Layers className={className} aria-hidden="true" />;
-    case 'shield':
-      return <ShieldCheck className={className} aria-hidden="true" />;
     case 'cloud':
       return <Cloud className={className} aria-hidden="true" />;
     case 'folder':
@@ -48,13 +38,7 @@ export function ServiceIcon({
   }
 }
 
-export function TechIcon({
-  icon,
-  className = 'h-5 w-5',
-}: {
-  icon: TechIconKey;
-  className?: string;
-}) {
+export function TechIcon({ icon, className = 'h-5 w-5' }: { icon: TechIconKey; className?: string }) {
   switch (icon) {
     case 'microsoft365':
       return <Layers className={className} aria-hidden="true" />;

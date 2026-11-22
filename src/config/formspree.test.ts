@@ -70,7 +70,7 @@ describe('Formspree inquiry submission', () => {
         fullName: '  Jordan Taylor  ',
         businessEmail: ' jordan@example.com ',
         companyName: '',
-        serviceOfInterest: 'AI Implementation',
+        serviceOfInterest: 'AI Integration and Intelligent Automation',
         projectDetails: 'Looking to automate document intake workflows.',
         honeypot: '',
         submittedAt: fixedDate,
@@ -111,7 +111,7 @@ describe('Formspree inquiry submission', () => {
             companyBrandName: 'KRUSONE',
             fullName: 'Jordan Taylor',
             businessEmail: 'bad-email',
-            serviceOfInterest: 'Enterprise Software Rollout',
+            serviceOfInterest: 'Custom Application Development',
             projectDetails: 'Automate internal approvals and reporting.',
           },
           mockFetch
@@ -135,7 +135,7 @@ describe('Formspree inquiry submission', () => {
             companyBrandName: 'KRUSONE',
             fullName: 'Jordan Taylor',
             businessEmail: 'jordan@example.com',
-            serviceOfInterest: 'Managed Support',
+            serviceOfInterest: 'Custom Application Development',
             projectDetails: 'Automate internal approvals and reporting.',
           },
           mockFetch
@@ -151,8 +151,8 @@ describe('Formspree inquiry submission', () => {
       fullName: 'Alex Morgan',
       businessEmail: 'alex@company.com',
       companyName: 'Northwind Logistics',
-      serviceOfInterest: 'AI Implementation',
-      projectDetails: 'Need approval automation and AI document extraction.',
+      serviceOfInterest: 'Power Platform and Workflow Automation',
+      projectDetails: 'Need approval automation in Microsoft 365.',
       honeypot: '',
     });
     assert.equal(payload.company, 'Northwind Logistics');
