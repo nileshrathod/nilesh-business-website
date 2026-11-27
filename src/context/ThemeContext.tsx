@@ -10,24 +10,25 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'krusone-theme';
+export const THEME_STORAGE_KEY = 'krusone-theme';
+
+/**
+ * Resolves the active theme from persisted user preference.
+ * Light Mode is always the default for first-time visitors regardless of OS dark-mode settings.
+ */
+export function resolveStoredTheme(stored: string | null | undefined): ThemeMode {
+  return stored === 'dark' ? 'dark' : 'light';
+}
 
 function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') {
     return 'light';
   }
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') {
-      return stored;
-    }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
+    return resolveStoredTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
-    // Ignore storage access restrictions
+    return 'light';
   }
-  return 'light';
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -43,29 +44,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.style.colorScheme = theme;
   }, [theme]);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!mediaQuery) return;
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      try {
-        const stored = window.localStorage.getItem(STORAGE_KEY);
-        if (stored !== 'light' && stored !== 'dark') {
-          setThemeState(event.matches ? 'dark' : 'light');
-        }
-      } catch {
-        // Ignore storage errors
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
   const setTheme = (nextTheme: ThemeMode) => {
     setThemeState(nextTheme);
     try {
-      window.localStorage.setItem(STORAGE_KEY, nextTheme);
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
       // Ignore storage errors
     }

@@ -13,9 +13,9 @@ function normalizeBasePath(value?: string): string | undefined {
   return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
 }
 
-export default defineConfig(({command}) => {
-  const defaultBase = command === 'build' ? '/nilesh-business-website/' : '/';
-  const base = normalizeBasePath(process.env.VITE_BASE_PATH) ?? defaultBase;
+export default defineConfig(() => {
+  const base = normalizeBasePath(process.env.VITE_BASE_PATH) ?? '/';
+  const rootDir = import.meta.dirname;
 
   return {
     base,
@@ -32,8 +32,8 @@ export default defineConfig(({command}) => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -43,7 +43,7 @@ export default defineConfig(({command}) => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {
