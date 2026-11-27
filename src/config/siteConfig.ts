@@ -93,7 +93,7 @@ export const siteConfig = {
     contactName: 'Nilesh Rathod',
     phone: '+1 639-997-9925',
     phoneHref: 'tel:+16399979925',
-    email: 'njrathod@gmail.com',
+    email: 'nilesh@krusone.com',
     isEmailConfigured: true,
     emailPlaceholderLabel: 'Email address placeholder (configure in src/config/siteConfig.ts)',
     location: 'Regina, Saskatchewan, Canada',
